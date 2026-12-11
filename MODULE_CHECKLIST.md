@@ -69,3 +69,9 @@ Availability-reducing stock adjustments now check the maximum simultaneous reser
 - Rental, inventory and adjustment report PDF downloads were exercised in Chromium; inventory availability is now calculated for today. The test used one booking and twelve equipment types; multipage reports and filter combinations remain unverified.
 - Obsolete standalone management category, profile and stock pages and the unreachable category-management code were removed. Stock adjustments remain accessible from Equipment.
 - Complete interface standardisation, fuller rental and return validation, customer functionality and acceptance testing remain outstanding.
+
+## Interface and workflow update
+
+- Public, authentication and customer dashboard pages use the bundled Bootstrap assets and shared interface refinements. The hiker dashboard reads actual booking records; obsolete booking-unavailable messages were replaced with current instructions. Browser-only credential warnings remain on authentication forms.
+- Equipment listing availability now includes reservations for today. Shared table, form, button, modal and status styles were updated; a mobile-width overflow found on the home page was fixed.
+- Chromium checks: booking, rental-slip download, management collection and damaged return passed; all three report types downloaded; 375px public home, catalogue, login and registration had no horizontal overflow. Full cross-browser, accessibility, image licensing and all edge-case checks remain outstanding.
