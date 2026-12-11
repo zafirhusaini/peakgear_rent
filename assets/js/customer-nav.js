@@ -1,0 +1,6 @@
+import {profileMenu,setupProfileMenu} from './profile-menu.js';
+import {logout} from './data.js';
+export function renderCustomerNav(container,user,base=''){
+ container.innerHTML=`<nav class="navbar navbar-expand-lg sticky-top border-bottom"><div class="container"><a class="brand" href="${base}index.html"><span class="brand-mark">⌃</span>PeakGear <span style="color:#6a9078">Rent</span></a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="mainNav"><div class="navbar-nav mx-auto gap-lg-3"><a class="nav-link" href="${base}index.html">Home</a><a class="nav-link" href="${base}equipment.html">Equipment</a><a class="nav-link" href="${base}index.html#how">How it works</a><a class="nav-link" href="${base}index.html#about">About</a>${user?.role==='hiker'?`<a class="nav-link" href="${base}hiker/bookings.html">My Bookings</a>`:''}</div><div class="d-flex align-items-center gap-2 py-2">${user?profileMenu(user,base):`<a class="btn btn-outline-green" href="${base}login.html">Log in</a><a class="btn btn-green" href="${base}register.html">Get started</a>`}</div></div></div></nav>`;
+ setupProfileMenu(()=>{logout();location.href=base+'index.html'});
+}

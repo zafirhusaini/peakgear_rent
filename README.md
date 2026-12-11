@@ -1,6 +1,6 @@
 # PeakGear Rent
 
-A static, responsive prototype for a hiking equipment rental application. This phase includes a public home page, searchable catalogue, customer registration, unified demo login and separate hiker and management dashboard views.
+A static, responsive prototype for a hiking equipment rental application. This phase includes a public home page, searchable catalogue, customer registration, unified demo login and a management dashboard.
 
 ## Run locally
 
@@ -45,4 +45,4 @@ Management equipment forms now support local image uploads (JPEG, PNG or WebP up
 
 Stock reductions, company holds and damage adjustments now check overlapping confirmed and picked-up reservations, rather than blocking every adjustment while a reservation exists. The prototype still lacks server-side transactions and does not provide safe multi-user concurrency.
 
-The customer dashboard displays bookings stored in the current browser. Public pages now use locally bundled Bootstrap, while fonts and existing catalogue photographs may still load from remote services. Use fictional data: browser-only authentication and storage are not suitable for production or real personal information. The end-to-end smoke test and outstanding limitations are recorded in MODULE_CHECKLIST.md.
+Customers access their bookings through My Bookings in the site navigation. Public pages now use locally bundled Bootstrap, while fonts and existing catalogue photographs may still load from remote services. Use fictional data: browser-only authentication and storage are not suitable for production or real personal information. The end-to-end smoke test and outstanding limitations are recorded in MODULE_CHECKLIST.md.
