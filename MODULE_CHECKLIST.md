@@ -62,3 +62,10 @@ Availability-reducing stock adjustments now check the maximum simultaneous reser
 - Rental management now displays the administrative sidebar and topbar, supports customer/reference search and status filtering, and stores return inspection notes.
 - Stock adjustment is accessible through Equipment with `?view=stock`. Browser smoke tests passed for booking through return, rental slip download, a stock adjustment and its PDF report. A 375px browser check showed the rental sidebar opens and the page has no horizontal overflow.
 - Comprehensive UI standardisation, shared layout deduplication, removal of obsolete pages, full reporting and full acceptance testing remain outstanding. The application is not complete.
+
+## Dashboard, reports and navigation cleanup
+
+- Management dashboard now calculates equipment availability, confirmed bookings and active rentals from stored records, with recent bookings, collections, returns and low-stock records. Placeholder analytics were removed.
+- Rental, inventory and adjustment report PDF downloads were exercised in Chromium; inventory availability is now calculated for today. The test used one booking and twelve equipment types; multipage reports and filter combinations remain unverified.
+- Obsolete standalone management category, profile and stock pages and the unreachable category-management code were removed. Stock adjustments remain accessible from Equipment.
+- Complete interface standardisation, fuller rental and return validation, customer functionality and acceptance testing remain outstanding.

@@ -24,4 +24,3 @@ export function session(){const id=sessionStorage.getItem('peakgear_session')||l
 export function login(email,password,remember){const u=users().find(x=>x.email===email&&x.password===password);if(!u||(u.role==='admin'&&!u.email.endsWith('@adminpeakgear.com')))return null;sessionStorage.removeItem('peakgear_session');localStorage.removeItem('peakgear_session');(remember?localStorage:sessionStorage).setItem('peakgear_session',u.id);return u}
 export function logout(){sessionStorage.removeItem('peakgear_session');localStorage.removeItem('peakgear_session')}
 export function getCategories(){return CATEGORIES.map(name=>({id:name,name,description:''}))}
-export function saveCategories(){throw Error('Categories are predefined.')}
