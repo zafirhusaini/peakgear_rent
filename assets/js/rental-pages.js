@@ -1,4 +1,4 @@
-import {renderCustomerNav} from './customer-nav.js';
+import {renderCustomerNav} from './customer-nav.js?v=20261211-2';
 import {getProducts,session,users,logout} from './data.js';
 import {rentals,rentalItems,available,book,cancel,collect,returnRental,today} from './rentals.js';
 import {rentalDays} from './inventory.js';
