@@ -34,3 +34,9 @@ The rental data additions use separate legacy-prefixed localStorage keys and do 
 - [x] Stock adjustments for additions, reductions, holds, releases, damage and repairs with required reasons and local history. Availability-reducing adjustments are conservatively blocked when the item has an active reservation; date-aware stock reductions remain outstanding. A stock addition and history entry were browser-tested.
 - [x] Searchable rental, inventory and stock adjustment tables with PDF export. Stock adjustment PDF download was browser-tested; rental and inventory exports and pagination have not been independently verified.
 - [ ] Six-collection data model, full inventory and rental consistency, complete return inspection fields, complete dashboards, and all required tests remain outstanding.
+
+## Six-collection storage migration
+
+- [x] One-time migration from existing v1 user, category, equipment, rental, rental-item and stock-adjustment keys to a versioned snapshot with six collections. Existing identifiers and references are retained and legacy keys remain intact.
+- [x] Browser checks for existing-record migration, reference preservation and rejection of malformed legacy data; booking/return and stock/report smoke checks against the migrated store.
+- [ ] Exhaustive migration tests for all historical schemas, storage quota failures and concurrent tabs; full project acceptance remains incomplete.
