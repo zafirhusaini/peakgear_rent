@@ -86,3 +86,5 @@ The hiker dashboard was removed. Customers return to the homepage after login, o
 - Customer header links, login/registration layout, catalogue background and bookings search/presentation were updated. Customer searches now match only their booking references.
 - Chromium checks covered two-item cart selection, login resumption, rental total, confirmation, PDF download, mobile overflow, authentication layouts and management login.
 - Equipment-specific image accuracy, comprehensive cross-browser accessibility and the full project acceptance suite remain unverified; existing catalogue photography may not accurately depict every item.
+
+Customers must now sign in before adding an item to the cart. The selected item is retained for the current browser tab and added after successful customer login; the flow through an invalid password and the existing management login were checked in Chromium.
