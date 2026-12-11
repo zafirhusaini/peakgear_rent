@@ -1,4 +1,4 @@
-import {renderCustomerNav} from './customer-nav.js?v=20261211-2';
+import {renderCustomerNav} from './customer-nav.js';
 import {getProducts,users,register,session,login,logout} from './data.js';
 const products=getProducts().filter(p=>p.active!==false);
 const page=document.body.dataset.page, nested=['hiker','management'].includes(page), base=nested?'../':'';
