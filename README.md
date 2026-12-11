@@ -28,3 +28,9 @@ The dedicated management dashboard, responsive sidebar, read-only account page a
 Categories CRUD, stock adjustment history, booking/collection/returns, customers, reports, PDF export, activity logs and the required rental charts are not implemented. The dashboard's equipment chart and stock indicators are based on local demonstration records. Bootstrap, icons and Chart.js for management are included locally.
 
 Category management is available from the management sidebar. Category records are initialized from existing catalogue categories without overwriting equipment records. Renaming a category updates associated equipment, and a category in use cannot be deleted. This remains the existing browser-only data structure; the requested six-table migration and complete rental lifecycle have not been implemented. See MODULE_CHECKLIST.md for current status.
+
+## Work in progress: rentals
+
+A local browser-only booking flow, booking list, rental slip download, management collection and basic return inspection have been added. They are not a complete implementation of the simplified specification: the six-collection migration, stock adjustments, reports, full return inspection, dashboard integration and extensive validation remain outstanding. Do not use these workflows for actual transactions. Browser storage is not transactional across tabs or devices, and the checks are not a substitute for server-side authorization or database locking.
+
+The management interface also includes basic stock adjustments with a local history and searchable PDF report exports. Availability-reducing stock adjustments are conservatively refused when the item has active rentals; they do not yet perform the full date-aware reservation analysis. See MODULE_CHECKLIST.md for test coverage and incomplete work.

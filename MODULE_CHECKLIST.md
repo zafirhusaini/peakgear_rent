@@ -15,3 +15,22 @@ This checklist records the current implementation, not the project target.
 - [ ] Complete requested interface and accessibility, responsiveness and GitHub Pages verification.
 
 Do not use the current application to manage real rentals or personal information. See README for browser-storage and authentication limitations.
+
+## Latest implementation
+
+- [x] Multiple-item booking with date selection, local availability calculation and price totals; a single-item booking was browser-tested.
+- [x] Customer booking listing, details and cancellation; cancellation and multi-item edge cases still require end-to-end testing.
+- [x] Management rental list, collection and return with damaged quantity; one lifecycle was browser-tested.
+- [x] PDF rental slip download (browser-tested for a single booking; pagination and complete required content remain unverified).
+- [ ] Dedicated stock adjustment module, transaction audit, rental report exports and inventory/adjustment reports.
+- [ ] Six-collection migration and complete safeguards against conflicting stock changes.
+- [ ] Booking details, customer dashboard statistics, status filters, full return inspection fields and integrated management layout.
+- [ ] Full acceptance suite, migration documentation, ERD, responsive testing and GitHub Pages validation.
+
+The rental data additions use separate legacy-prefixed localStorage keys and do not constitute the requested six-collection schema. Booking and inspection logic is a browser-only work in progress; do not use it for real transactions.
+
+## Subsequent stock and reporting work
+
+- [x] Stock adjustments for additions, reductions, holds, releases, damage and repairs with required reasons and local history. Availability-reducing adjustments are conservatively blocked when the item has an active reservation; date-aware stock reductions remain outstanding. A stock addition and history entry were browser-tested.
+- [x] Searchable rental, inventory and stock adjustment tables with PDF export. Stock adjustment PDF download was browser-tested; rental and inventory exports and pagination have not been independently verified.
+- [ ] Six-collection data model, full inventory and rental consistency, complete return inspection fields, complete dashboards, and all required tests remain outstanding.
