@@ -1,0 +1,49 @@
+<?php
+namespace App\Controllers;
+use CodeIgniter\Exceptions\PageNotFoundException;
+
+class Bookings extends Site
+{
+    private function rental($id)
+    {
+        $r=$this->record('rentals',$id);
+        if (session('role')!=='admin' && $r['user_id']!=session('uid')) throw PageNotFoundException::forPageNotFound();
+        return $this->record('vw_rental_report',$id);
+    }
+    public function listing()
+    {
+        $db=db_connect();
+        $q=$db->table('vw_rental_report r');
+        $admin=session('role')==='admin';
+        if (!$admin) $q->select('r.*')->join('rentals b','b.id=r.id')->where('b.user_id',session('uid'));
+        if ($search=$this->request->getGet('q')) $q->groupStart()->like('r.rental_code',$search)->orLike('r.customer_name',$search)->groupEnd();
+        foreach (['status'=>'r.status','from'=>'r.pickup_date >=','until'=>'r.pickup_date <='] as $key=>$col) if ($value=$this->request->getGet($key)) $q->where($col,$value);
+        return $this->page($admin?'Rentals':'My Bookings','bookings',['rows'=>$q->orderBy('r.id','DESC')->get()->getResultArray()]);
+    }
+    private function lines($id){
+        return db_connect()->table('vw_rental_details d')->select('d.*, e.id AS equipment_id')->join('equipment_items e','e.item_code=d.item_code')->where('rental_id',$id)->get()->getResultArray();
+    }
+    public function detail($id){
+        return $this->page('Rental details','detail',['r'=>$this->rental($id),'rows'=>$this->lines($id)]);
+    }
+    public function slip($id){
+        $r=$this->rental($id);
+        return $this->pdf($r['rental_code'],['equipment_name','quantity','daily_rate','subtotal'],$this->lines($id),
+            $r['customer_name'].' · '.$r['pickup_date'].' to '.$r['return_due_date'].' · '.$r['status'].' · Total RM '.$r['total_amount']);
+    }
+    public function cancel($id){
+        $this->rental($id);
+        return $this->procedure('sp_cancel_rental',[$id,session('uid')],'/bookings/'.$id,'Booking cancelled.');
+    }
+    public function collect($id){
+        return $this->procedure('sp_collect_rental',[$id,session('uid')],'/management/rentals/'.$id,'Collection recorded.');
+    }
+    public function inspect($id){
+        $inspection=$this->request->getPost('items');
+        if (!is_array($inspection)) return $this->done('/management/rentals/'.$id,'Inspect every item.');
+        foreach ($inspection as $line) {
+            if (!is_array($line)||!$this->validateData($line,['damaged_qty'=>'required|is_natural','notes'=>'permit_empty|max_length[1000]'])) return $this->done('/management/rentals/'.$id,'Check damaged quantities and notes.');
+        }
+        return $this->procedure('sp_return_rental',[$id,session('uid'),json_encode((object)$inspection)],'/management/rentals/'.$id,'Return inspection saved.');
+    }
+}

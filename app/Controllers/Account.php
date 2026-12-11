@@ -1,0 +1,37 @@
+<?php
+namespace App\Controllers;
+
+class Account extends Site
+{
+    public function form($mode)
+    {
+        return $this->page(ucfirst($mode),$mode);
+    }
+    public function register()
+    {
+        $rules=['fullname'=>'required|min_length[2]|max_length[100]', 'email'=>'required|valid_email|max_length[191]',
+            'password'=>'required|min_length[8]|max_length[72]', 'confirm'=>'matches[password]'];
+        foreach (['phone','emergency'] as $field) $rules[$field]='required|regex_match[/^[+0-9 ()-]{7,20}$/]';
+        if (!$this->validateData($this->request->getPost(),$rules)) return $this->invalid('/register');
+        $p=$this->request->getPost();
+        $email=strtolower(trim($p['email']));
+        if (str_ends_with($email,'@adminpeakgear.com')) return $this->done('/register','This domain is reserved for management.');
+        $users=model(\App\Models\UserModel::class);
+        if ($users->byEmail($email)) return $this->done('/register','This email is already registered.');
+        try {
+            $users->insert(['name'=>trim($p['fullname']),'email'=>$email,'phone'=>$p['phone'],'emergency_contact'=>$p['emergency'],'password'=>password_hash($p['password'],PASSWORD_DEFAULT),'role'=>'hiker']);
+        } catch (\Throwable $e) {return $this->done('/register','Registration failed. Check the details and try again.');}
+        return $this->done('/login','Account created. Sign in to continue.');
+    }
+    public function login()
+    {
+        if (!$this->validateData($this->request->getPost(),['email'=>'required|valid_email','password'=>'required'])) return $this->invalid('/login');
+        $user=model(\App\Models\UserModel::class)->byEmail($this->request->getPost('email'));
+        if (!$user || !password_verify($this->request->getPost('password'),$user['password'])) return $this->done('/login','Email or password is incorrect.');
+        session()->regenerate(true);
+        session()->set(['uid'=>$user['id'],'role'=>$user['role'],'name'=>$user['name'],'cart'=>[]]);
+        $next=session('pending_item'); session()->remove('pending_item');
+        return redirect()->to($user['role']==='admin'?'/management':($next?'/equipment/'.(int)$next:'/'));
+    }
+    public function logout(){session()->destroy();return redirect()->to('/');}
+}
