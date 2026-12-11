@@ -46,3 +46,9 @@ The rental data additions use separate legacy-prefixed localStorage keys and do 
 - A v3 snapshot migrates v2 equipment category IDs to category names and keeps the v2 snapshot as a recovery copy. Equipment forms offer predefined categories and the category and stock links have been removed from the main sidebar (stock adjustments remain reachable from Equipment).
 - Smoke-tested a new booking, rental-slip download, collection and return, and a stock adjustment and PDF download on the new store. Migration with existing custom categories and comprehensive acceptance tests remain outstanding. Existing custom category values are preserved in storage; the predefined-category edit form cannot retain them without selecting a supported value.
 - The requested image upload, full management layout and complete UI revision are not yet implemented. Do not treat this as a complete release.
+
+## Equipment photography
+
+- [x] Equipment form accepts JPEG, PNG and WebP images up to 5 MB, compresses them to a browser-stored JPEG, previews them and supports removal. New equipment codes are generated automatically. The management equipment table no longer shows thumbnails.
+- [x] Browser smoke test saved an uploaded PNG and verified its compressed data was stored. Invalid image decoding was also checked.
+- [ ] Existing catalogue photographs are still remotely hosted, and image quota and all browser-format edge cases are not exhaustively tested. The remaining system revision is incomplete.
