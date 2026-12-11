@@ -56,3 +56,9 @@ The rental data additions use separate legacy-prefixed localStorage keys and do 
 ## Reservation-aware stock adjustments
 
 Availability-reducing stock adjustments now check the maximum simultaneous reserved quantity across affected rental periods. Browser checks confirmed that reducing ten units by four is rejected when seven are reserved, while reducing by three succeeds. Equipment referenced by stock adjustments is now protected from deletion. More tests are needed for overlapping reservations, overdue rentals, multi-tab concurrency and the full acceptance suite. The requested four-module layout and full UI revision remain incomplete.
+
+## Management navigation and inspection progress
+
+- Rental management now displays the administrative sidebar and topbar, supports customer/reference search and status filtering, and stores return inspection notes.
+- Stock adjustment is accessible through Equipment with `?view=stock`. Browser smoke tests passed for booking through return, rental slip download, a stock adjustment and its PDF report. A 375px browser check showed the rental sidebar opens and the page has no horizontal overflow.
+- Comprehensive UI standardisation, shared layout deduplication, removal of obsolete pages, full reporting and full acceptance testing remain outstanding. The application is not complete.
