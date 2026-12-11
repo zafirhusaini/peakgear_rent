@@ -79,3 +79,10 @@ Availability-reducing stock adjustments now check the maximum simultaneous reser
 ## Customer navigation update
 
 The hiker dashboard was removed. Customers return to the homepage after login, or to the booking form when redirected from it; My Bookings is part of the shared customer navigation. Chromium checks covered both login paths, a booking, rental-slip download, cancellation, management login and mobile navigation.
+
+## Customer shopping experience
+
+- Added a browser-local cart with item counts, quantity controls, date persistence across login and confirmation through the existing rental logic. Cart items do not reserve stock until booking confirmation.
+- Customer header links, login/registration layout, catalogue background and bookings search/presentation were updated. Customer searches now match only their booking references.
+- Chromium checks covered two-item cart selection, login resumption, rental total, confirmation, PDF download, mobile overflow, authentication layouts and management login.
+- Equipment-specific image accuracy, comprehensive cross-browser accessibility and the full project acceptance suite remain unverified; existing catalogue photography may not accurately depict every item.

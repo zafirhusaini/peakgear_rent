@@ -46,3 +46,5 @@ Management equipment forms now support local image uploads (JPEG, PNG or WebP up
 Stock reductions, company holds and damage adjustments now check overlapping confirmed and picked-up reservations, rather than blocking every adjustment while a reservation exists. The prototype still lacks server-side transactions and does not provide safe multi-user concurrency.
 
 Customers access their bookings through My Bookings in the site navigation. Public pages now use locally bundled Bootstrap, while fonts and existing catalogue photographs may still load from remote services. Use fictional data: browser-only authentication and storage are not suitable for production or real personal information. The end-to-end smoke test and outstanding limitations are recorded in MODULE_CHECKLIST.md.
+
+The customer-facing rental cart is stored temporarily in localStorage and does not reserve equipment until booking confirmation. It is specific to the browser. Existing equipment imagery is externally hosted and has not been fully verified against each item; the application remains a browser-only demonstration and is unsuitable for actual personal data or rental operations.
