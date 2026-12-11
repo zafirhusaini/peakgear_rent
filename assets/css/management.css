@@ -6,3 +6,4 @@
 .profile-trigger{width:auto;min-width:57px;padding:0 14px}.profile-name{font-size:.88rem;font-weight:700;max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .profile-trigger{width:auto;min-width:57px;padding:0 14px}.profile-name{font-size:.88rem;font-weight:700;max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chart-box{position:relative;width:100%;min-width:0}.chart-box canvas{max-width:100%}
