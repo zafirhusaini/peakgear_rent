@@ -10,3 +10,6 @@ export function register(user){const all=users();if(all.some(u=>u.email===user.e
 export function session(){const id=sessionStorage.getItem('peakgear_session')||localStorage.getItem('peakgear_session');return users().find(u=>u.id===id)||null}
 export function login(email,password,remember){const u=users().find(x=>x.email===email&&x.password===password);if(!u || (u.role==='admin'&&!u.email.endsWith('@adminpeakgear.com')))return null;sessionStorage.removeItem('peakgear_session');localStorage.removeItem('peakgear_session');(remember?localStorage:sessionStorage).setItem('peakgear_session',u.id);return u}
 export function logout(){sessionStorage.removeItem('peakgear_session');localStorage.removeItem('peakgear_session')}
+const CATEGORY_KEY='peakgear_v1_categories';
+export function getCategories(){let saved=localStorage.getItem(CATEGORY_KEY);if(saved===null){const names=[...new Set(getProducts().map(p=>p.category).filter(Boolean))];localStorage.setItem(CATEGORY_KEY,JSON.stringify(names.map(name=>({id:crypto.randomUUID(),name,description:''}))));saved=localStorage.getItem(CATEGORY_KEY)}return JSON.parse(saved)}
+export function saveCategories(items){localStorage.setItem(CATEGORY_KEY,JSON.stringify(items))}
