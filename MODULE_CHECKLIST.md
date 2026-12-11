@@ -40,3 +40,9 @@ The rental data additions use separate legacy-prefixed localStorage keys and do 
 - [x] One-time migration from existing v1 user, category, equipment, rental, rental-item and stock-adjustment keys to a versioned snapshot with six collections. Existing identifiers and references are retained and legacy keys remain intact.
 - [x] Browser checks for existing-record migration, reference preservation and rejection of malformed legacy data; booking/return and stock/report smoke checks against the migrated store.
 - [ ] Exhaustive migration tests for all historical schemas, storage quota failures and concurrent tabs; full project acceptance remains incomplete.
+
+## Five-collection revision in progress
+
+- A v3 snapshot migrates v2 equipment category IDs to category names and keeps the v2 snapshot as a recovery copy. Equipment forms offer predefined categories and the category and stock links have been removed from the main sidebar (stock adjustments remain reachable from Equipment).
+- Smoke-tested a new booking, rental-slip download, collection and return, and a stock adjustment and PDF download on the new store. Migration with existing custom categories and comprehensive acceptance tests remain outstanding. Existing custom category values are preserved in storage; the predefined-category edit form cannot retain them without selecting a supported value.
+- The requested image upload, full management layout and complete UI revision are not yet implemented. Do not treat this as a complete release.
