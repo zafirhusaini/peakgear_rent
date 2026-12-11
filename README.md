@@ -20,3 +20,9 @@ Commit the contents of this directory (including `index.html`) to the repository
 ## Status
 
 The catalogue uses illustrative outdoor images and fixed sample data. Cart, checkout, booking, inventory management, management CRUD, reports, PDF exports, profile editing and password recovery are not implemented. The existing `assets/js/inventory.js` calculation module is preserved but not yet wired into the UI. No real payment or personal information should be collected. Phase 2 requires server-side authentication, validation and database transactions.
+
+## Management portal progress
+
+The dedicated management dashboard, responsive sidebar, read-only account page and equipment create, view, update and delete screens are implemented. Equipment records are initialized once in `peakgear_v1_equipment` and shared with the public catalogue. Editing stock, held and damaged quantities here is a basic prototype; it does not yet create adjustment logs or check rental reservations. Do not use it for actual inventory. Existing user records are preserved. Rental metrics are deliberately unavailable because a shared rental database does not exist yet. Equipment deletion does not check rental references and must be updated before bookings are introduced.
+
+Categories CRUD, stock adjustment history, booking/collection/returns, customers, reports, PDF export, activity logs and the required rental charts are not implemented. The dashboard's equipment chart and stock indicators are based on local demonstration records. Bootstrap, icons and Chart.js for management are included locally.
