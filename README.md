@@ -1,0 +1,22 @@
+# PeakGear Rent
+
+A static, responsive prototype for a hiking equipment rental application. This phase includes a public home page, searchable catalogue, customer registration, unified demo login and separate hiker and management dashboard views.
+
+## Run locally
+
+From this directory run `python3 -m http.server 3000`, then open `http://localhost:3000/`. A static server is needed for JavaScript modules. An internet connection is needed for the pinned Bootstrap CDN, fonts and remote equipment photography; a local image fallback is included.
+
+## Demo accounts
+
+- Hiker: `hiker@gmail.com` / `Hiker123!`
+- Management: `admin@adminpeakgear.com` / `Admin123!`
+
+The account role is checked after credentials. Registration is limited to hikers and the management domain is reserved. The prototype stores demo credentials and account records in localStorage; access checks are client-side and can be bypassed. Use fictional details and unique demo passwords only. Data is not shared across browsers or devices. Real authentication and authorization require a secure server.
+
+## GitHub Pages
+
+Commit the contents of this directory (including `index.html`) to the repository root. In GitHub Settings → Pages, select deployment from the desired branch and its root folder. Links use relative paths and work within a repository subdirectory.
+
+## Status
+
+The catalogue uses illustrative outdoor images and fixed sample data. Cart, checkout, booking, inventory management, management CRUD, reports, PDF exports, profile editing and password recovery are not implemented. The existing `assets/js/inventory.js` calculation module is preserved but not yet wired into the UI. No real payment or personal information should be collected. Phase 2 requires server-side authentication, validation and database transactions.
