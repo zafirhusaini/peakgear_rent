@@ -7,7 +7,9 @@ abstract class Site extends BaseController
 {
     protected function page($title, $template, $data = [])
     {
-        return view('gear/layout', ['title'=>$title,'template'=>$template,'data'=>$data]);
+        $html = view('gear/layout', ['title'=>$title,'template'=>$template,'data'=>$data]);
+        $prefix = rtrim(parse_url(base_url(), PHP_URL_PATH) ?: '', '/');
+        return preg_replace('~(href|src|action)="/(?!/)~', '$1="'.$prefix.'/', $html);
     }
     protected function record($table, $id)
     {
@@ -15,7 +17,7 @@ abstract class Site extends BaseController
     }
     protected function done($url, $message)
     {
-        return redirect()->to($url)->with('notice',$message);
+        return redirect()->to(base_url(ltrim($url, '/')))->with('notice',$message);
     }
     protected function invalid($url)
     {

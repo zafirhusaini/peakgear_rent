@@ -31,7 +31,7 @@ class Account extends Site
         session()->regenerate(true);
         session()->set(['uid'=>$user['id'],'role'=>$user['role'],'name'=>$user['name'],'cart'=>[]]);
         $next=session('pending_item'); session()->remove('pending_item');
-        return redirect()->to($user['role']==='admin'?'/management':($next?'/equipment/'.(int)$next:'/'));
+        return redirect()->to(base_url($user['role']==='admin'?'management':($next?'equipment/'.(int)$next:'')));
     }
-    public function logout(){session()->destroy();return redirect()->to('/');}
+    public function logout(){session()->destroy();return redirect()->to(base_url());}
 }

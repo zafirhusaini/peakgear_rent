@@ -22,3 +22,8 @@ The tests used disposable Linux containers with PHP 8.3.37, CodeIgniter 4.7.7, M
 3. To verify release packaging, install production Composer dependencies on the build machine, then run **python tools/package.py peakgear-laragon.zip**. The script combines tracked source and runtime dependencies, excludes working sessions and uploads, and checks archive integrity.
 
 Native Windows Laragon, its hosts mapping, Apache service configuration and a Windows reboot were not executed here. After configuring Laragon, verify peakgear.test, sign in, make a fictional booking, download its slip and reopen it after restarting Laragon. The screenshots and business data shown in the manual are from the disposable test installation.
+
+
+## Localhost subdirectory update
+
+Tested Apache 2.4.72 with mod_rewrite, PHP 8.3.37 and disposable MySQL 8.0.32 using /peakgear/ on localhost. Customer registration, authentication, two-item booking, collection, return, cancellation, rental and report PDF downloads passed. Equipment CRUD, upload validation and stock adjustments passed. Chromium followed homepage and customer links into login, rendered the management sidebar and Chart.js, and navigated Equipment, Rentals and Reports with local assets. Requests to .env, database exports, app and vendor were blocked. The physical public directory was blocked for direct requests. Existing Windows Laragon configuration was not available for testing.

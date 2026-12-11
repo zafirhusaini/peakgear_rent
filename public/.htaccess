@@ -11,6 +11,9 @@ Options -Indexes
 <IfModule mod_rewrite.c>
 	Options +FollowSymlinks
 	RewriteEngine On
+	# Reject direct requests for the physical public directory.
+	RewriteCond %{THE_REQUEST} "^[A-Z]+[[:space:]]/+peakgear/public(?:/|[?[:space:]])" [NC]
+	RewriteRule ^ - [F,END]
 
 	# If you installed CodeIgniter in a subfolder, you will need to
 	# change the following line to match the subfolder you need.

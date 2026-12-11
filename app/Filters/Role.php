@@ -10,7 +10,7 @@ class Role implements FilterInterface
     public function before(RequestInterface $request, $arguments = null)
     {
         if (!session('uid')) {
-            return redirect()->to('/login')->with('notice', 'Please sign in to continue.');
+            return redirect()->to(base_url('login'))->with('notice', 'Please sign in to continue.');
         }
         if (session('role') !== $arguments[0]) {
             return service('response')->setStatusCode(403)->setBody('Access denied.');

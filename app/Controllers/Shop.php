@@ -29,7 +29,7 @@ class Shop extends Site
         if ($qty && (!$item['is_active'] || $qty>$item['total_stock'])) return $this->done('/cart','Quantity exceeds stock.');
         if ($qty) $cart[$id]=$qty; else unset($cart[$id]);
         session()->set('cart',$cart);
-        return redirect()->to('/cart');
+        return redirect()->to(base_url('cart'));
     }
     public function cart(){
         $start=$this->request->getGet('pickup')??max(date('Y-m-d'),session('pickup')??''); $end=$this->request->getGet('due')??max($start,session('due')??'');

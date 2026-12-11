@@ -1,5 +1,8 @@
 <?php
-$admin=session('role')==='admin' && str_starts_with(trim(service('uri')->getPath(),'/'),'management');
+$requestPath = trim(service('uri')->getPath(), '/');
+$basePath = trim(parse_url(base_url(), PHP_URL_PATH) ?: '', '/');
+if ($basePath !== '' && str_starts_with($requestPath, $basePath.'/')) $requestPath = substr($requestPath, strlen($basePath)+1);
+$admin = session('role') === 'admin' && ($requestPath === 'management' || str_starts_with($requestPath, 'management/'));
 $auth=in_array($template,['login','register']);
 $brand='<span class="brand-mark">⌃</span> PeakGear <span style="color:#6a9078">Rent</span>';
 ?>

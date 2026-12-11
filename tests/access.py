@@ -12,7 +12,7 @@ assert s.get(base+'/management/reports/pdf').status_code==403
 r=s.post(base+'/cart/1',data={'quantity':1},allow_redirects=False);assert r.status_code in [302,303,403]
 assert 'Your cart is empty' in get(s,'/cart').text
 for path in ['/.env','/database/peakgear.sql','/app/Config/Database.php','/vendor/autoload.php']:
- assert s.get(base+path).status_code==404,path
+ assert s.get(base+path).status_code in (403,404),path
 post(s,'/equipment/1','/cart/1',{'quantity':1})
 today=datetime.date.today().isoformat()
 r=post(s,'/cart','/checkout',{'pickup':today,'due':'1999-01-01'});assert 'Check your rental dates' in r.text and 'Alpine Ridge' in r.text
