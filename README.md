@@ -33,7 +33,7 @@ Category management is available from the management sidebar. Category records a
 
 A local browser-only booking flow, booking list, rental slip download, management collection and basic return inspection have been added. They are not a complete implementation of the simplified specification: the six-collection migration, stock adjustments, reports, full return inspection, dashboard integration and extensive validation remain outstanding. Do not use these workflows for actual transactions. Browser storage is not transactional across tabs or devices, and the checks are not a substitute for server-side authorization or database locking.
 
-The management interface also includes basic stock adjustments with a local history and searchable PDF report exports. Availability-reducing stock adjustments are conservatively refused when the item has active rentals; they do not yet perform the full date-aware reservation analysis. See MODULE_CHECKLIST.md for test coverage and incomplete work.
+The management interface also includes basic stock adjustments with a local history and searchable PDF report exports. Availability-reducing stock adjustments check active reservations for date overlap. See MODULE_CHECKLIST.md for test coverage and incomplete work.
 
 ## Storage migration
 
@@ -42,3 +42,5 @@ On first use, existing `peakgear_v1_*` collections are copied into a versioned `
 The five-collection revision is in progress. The v3 browser snapshot stores category names directly on equipment records and retains the v2 snapshot for recovery. Existing custom categories are preserved, but editing such equipment requires selecting a supported predefined category. Image upload and the remaining UI and workflow requirements are not yet complete. See MODULE_CHECKLIST.md.
 
 Management equipment forms now support local image uploads (JPEG, PNG or WebP up to 5 MB), compressed before storage. Browser storage limits apply; uploads remain local to the current browser and are not shared with other users. The complete revision is still in progress; see MODULE_CHECKLIST.md.
+
+Stock reductions, company holds and damage adjustments now check overlapping confirmed and picked-up reservations, rather than blocking every adjustment while a reservation exists. The prototype still lacks server-side transactions and does not provide safe multi-user concurrency.

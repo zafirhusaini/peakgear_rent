@@ -52,3 +52,7 @@ The rental data additions use separate legacy-prefixed localStorage keys and do 
 - [x] Equipment form accepts JPEG, PNG and WebP images up to 5 MB, compresses them to a browser-stored JPEG, previews them and supports removal. New equipment codes are generated automatically. The management equipment table no longer shows thumbnails.
 - [x] Browser smoke test saved an uploaded PNG and verified its compressed data was stored. Invalid image decoding was also checked.
 - [ ] Existing catalogue photographs are still remotely hosted, and image quota and all browser-format edge cases are not exhaustively tested. The remaining system revision is incomplete.
+
+## Reservation-aware stock adjustments
+
+Availability-reducing stock adjustments now check the maximum simultaneous reserved quantity across affected rental periods. Browser checks confirmed that reducing ten units by four is rejected when seven are reserved, while reducing by three succeeds. Equipment referenced by stock adjustments is now protected from deletion. More tests are needed for overlapping reservations, overdue rentals, multi-tab concurrency and the full acceptance suite. The requested four-module layout and full UI revision remain incomplete.
