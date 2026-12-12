@@ -8,12 +8,12 @@ class Bookings extends Site
     {
         $r=$this->record('rentals',$id);
         if (session('role')!=='admin' && $r['user_id']!=session('uid')) throw PageNotFoundException::forPageNotFound();
-        return $this->record('vw_rental_report',$id);
+        return \App\Libraries\Reports::query('rental_report')->where('id',$id)->get()->getRowArray();
     }
     public function listing()
     {
         $db=db_connect();
-        $q=$db->table('vw_rental_report r');
+        $q=\App\Libraries\Reports::query('rental_report', 'r');
         $admin=session('role')==='admin';
         if (!$admin) $q->select('r.*')->join('rentals b','b.id=r.id')->where('b.user_id',session('uid'));
         if ($search=$this->request->getGet('q')) $q->groupStart()->like('r.rental_code',$search)->orLike('r.customer_name',$search)->groupEnd();
@@ -21,7 +21,7 @@ class Bookings extends Site
         return $this->page($admin?'Rentals':'My Bookings','bookings',['rows'=>$q->orderBy('r.id','DESC')->get()->getResultArray()]);
     }
     private function lines($id){
-        return db_connect()->table('vw_rental_details d')->select('d.*, e.id AS equipment_id')->join('equipment_items e','e.item_code=d.item_code')->where('rental_id',$id)->get()->getResultArray();
+        return \App\Libraries\Reports::query('rental_details', 'd')->select('d.*, e.id AS equipment_id')->join('equipment_items e','e.item_code=d.item_code')->where('rental_id',$id)->get()->getResultArray();
     }
     public function detail($id){
         return $this->page('Rental details','detail',['r'=>$this->rental($id),'rows'=>$this->lines($id)]);
@@ -33,10 +33,10 @@ class Bookings extends Site
     }
     public function cancel($id){
         $this->rental($id);
-        return $this->procedure('sp_cancel_rental',[$id,session('uid')],'/bookings/'.$id,'Booking cancelled.');
+        return $this->changeRental('cancel',[$id,session('uid')],'/bookings/'.$id,'Booking cancelled.');
     }
     public function collect($id){
-        return $this->procedure('sp_collect_rental',[$id,session('uid')],'/management/rentals/'.$id,'Collection recorded.');
+        return $this->changeRental('collect',[$id,session('uid')],'/management/rentals/'.$id,'Collection recorded.');
     }
     public function inspect($id){
         $inspection=$this->request->getPost('items');
@@ -44,6 +44,6 @@ class Bookings extends Site
         foreach ($inspection as $line) {
             if (!is_array($line)||!$this->validateData($line,['damaged_qty'=>'required|is_natural','notes'=>'permit_empty|max_length[1000]'])) return $this->done('/management/rentals/'.$id,'Check damaged quantities and notes.');
         }
-        return $this->procedure('sp_return_rental',[$id,session('uid'),json_encode((object)$inspection)],'/management/rentals/'.$id,'Return inspection saved.');
+        return $this->changeRental('inspect',[$id,session('uid'),$inspection],'/management/rentals/'.$id,'Return inspection saved.');
     }
 }

@@ -1,0 +1,23 @@
+-- Run only after the backup and preflight in HOSTING.md. DDL commits implicitly.
+DROP VIEW IF EXISTS `vw_dashboard_summary`;
+DROP VIEW IF EXISTS `vw_inventory_report`;
+DROP VIEW IF EXISTS `vw_rental_details`;
+DROP VIEW IF EXISTS `vw_rental_report`;
+DROP VIEW IF EXISTS `vw_stock_adjustment_report`;
+DROP TRIGGER IF EXISTS `trg_equipment_before_insert`;
+DROP TRIGGER IF EXISTS `trg_equipment_before_update`;
+DROP TRIGGER IF EXISTS `trg_rentals_before_insert`;
+DROP TRIGGER IF EXISTS `trg_rentals_before_update`;
+DROP TRIGGER IF EXISTS `trg_rental_items_after_delete`;
+DROP TRIGGER IF EXISTS `trg_rental_items_after_insert`;
+DROP TRIGGER IF EXISTS `trg_rental_items_before_insert`;
+DROP TRIGGER IF EXISTS `trg_rental_items_before_update`;
+DROP TRIGGER IF EXISTS `trg_stock_adjustments_before_insert`;
+DROP TRIGGER IF EXISTS `trg_users_before_insert`;
+DROP TRIGGER IF EXISTS `trg_users_before_update`;
+DROP PROCEDURE IF EXISTS `sp_adjust_stock`;
+DROP PROCEDURE IF EXISTS `sp_cancel_rental`;
+DROP PROCEDURE IF EXISTS `sp_collect_rental`;
+DROP PROCEDURE IF EXISTS `sp_create_rental`;
+DROP PROCEDURE IF EXISTS `sp_return_rental`;
+DROP FUNCTION IF EXISTS `fn_equipment_available`;

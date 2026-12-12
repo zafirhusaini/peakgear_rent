@@ -1,6 +1,6 @@
 # Database relationships
 
-The authoritative schema is database/peakgear.sql. One rental has many lines. Each line records one equipment type, its booked price, quantity, subtotal and final inspection. Users are linked to transactions in their customer or staff capacity. The rental/equipment pair must be unique.
+The authoritative schema is database/peakgear_hosting.sql. One rental has many lines. Each line records one equipment type, its booked price, quantity, subtotal and final inspection. Users are linked to transactions in their customer or staff capacity. The rental/equipment pair must be unique.
 
 ```mermaid
 erDiagram
@@ -19,4 +19,4 @@ erDiagram
 - rental_items preserves historical prices and returned/damaged quantities.
 - stock_adjustments stores the responsible admin and reason for each exceptional change, including damage during return.
 
-The export declares seven foreign keys, eleven triggers, five procedures, one function and five final views. phpMyAdmin's temporary stand-in tables are replaced by views during a fresh import. Quantity and role checks rely on declared types, triggers and routines. There are no separate named CHECK constraints in the export. Equipment with transaction history is deactivated when removed. No additional business table is needed for charts, the cart or sessions.
+The migrated database has seven foreign keys and a generated rental_days column. RentalService locks equipment in primary-key order before reading current reservations at READ COMMITTED isolation. Confirmations, cancellations, collections, inspections and adjustments commit atomically. Availability counts peak simultaneous reservations using date events. Overdue picked-up units stay reserved. Dashboard and reports use joins over the five tables. See HOSTING.md for setup and recovery.

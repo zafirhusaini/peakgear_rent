@@ -38,15 +38,26 @@ class Shop extends Site
         $days=max(1,(new \DateTimeImmutable($start))->diff(new \DateTimeImmutable($end))->days);
         $items=[]; $total=0;
         foreach(session('cart')??[] as $id=>$qty){
-            $item=db_connect()->query('SELECT e.*, fn_equipment_available(id,?,?) AS available FROM equipment_items e WHERE id=?',[$start,$end,$id])->getRowArray();
+            $item=db_connect()->table('equipment_items')->where('id',$id)->get()->getRowArray();
             if (!$item) {
                 $cart=session('cart')??[];
                 unset($cart[$id]);
                 session()->set('cart',$cart);
                 continue;
             }
-            $item['quantity']=$qty; $item['subtotal']=$qty*$days*$item['daily_rate']; $total+=$item['subtotal'];$items[]=$item;
+            $item['available']=max(0,(new \App\Libraries\RentalService())->available($item,$start,$end));
+            $rate=(int)str_replace('.','',$item['daily_rate']);
+            if ($rate<=0 || $qty>intdiv(999999999999-$total,$days*$rate)) {
+                $item['subtotal']='Over limit';
+            } else {
+                $cents=$qty*$days*$rate;
+                $total+=$cents;
+                $item['subtotal']=\App\Libraries\RentalService::decimal($cents);
+            }
+            $item['quantity']=$qty;
+            $items[]=$item;
         }
+        $total=in_array('Over limit',array_column($items,'subtotal'),true)?'Over limit':\App\Libraries\RentalService::decimal($total);
         return $this->page('Your rental cart','cart',compact('start','end','days','items','total'));
     }
     private function validDates($start,$end){
@@ -56,6 +67,6 @@ class Shop extends Site
         $start=$this->request->getPost('pickup');$end=$this->request->getPost('due');
         if (!$this->validDates($start,$end)) return $this->done('/cart','Check your rental dates.');
         $items=[];foreach(session('cart')??[] as $id=>$qty) $items[]=['equipment_id'=>$id,'quantity'=>$qty];
-        return $this->procedure('sp_create_rental',[session('uid'),$start,$end,json_encode($items)],'/cart','Booking confirmed.');
+        return $this->changeRental('book',[session('uid'),$start,$end,$items],'/cart','Booking confirmed.');
     }
 }

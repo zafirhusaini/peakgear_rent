@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 11, 2026 at 02:34 PM
+-- Generation Time: Dec 12, 2026 at 03:34 AM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.33
 
@@ -819,6 +819,12 @@ CREATE TABLE `equipment_items` (
 ) ;
 
 --
+-- Dumping data for table `equipment_items`
+--
+
+-- Private row data omitted from distribution.
+
+--
 -- Triggers `equipment_items`
 --
 DELIMITER $$
@@ -1236,6 +1242,12 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
+-- Dumping data for table `users`
+--
+
+-- Private row data omitted from distribution.
+
+--
 -- Triggers `users`
 --
 DELIMITER $$
@@ -1340,15 +1352,15 @@ DELIMITER ;
 -- (See below for the actual view)
 --
 CREATE TABLE `vw_dashboard_summary` (
-`active_rentals` bigint
+`total_equipment_types` bigint
+,`total_equipment_units` decimal(32,0)
 ,`available_equipment_units` decimal(41,0)
+,`confirmed_bookings` bigint
+,`active_rentals` bigint
+,`completed_rentals` bigint
 ,`cancelled_rentals` bigint
 ,`company_held_units` decimal(32,0)
-,`completed_rentals` bigint
-,`confirmed_bookings` bigint
 ,`damaged_equipment_units` decimal(32,0)
-,`total_equipment_types` bigint
-,`total_equipment_units` decimal(32,0)
 );
 
 -- --------------------------------------------------------
@@ -1358,16 +1370,16 @@ CREATE TABLE `vw_dashboard_summary` (
 -- (See below for the actual view)
 --
 CREATE TABLE `vw_inventory_report` (
-`available_stock` bigint
-,`category` enum('Camping Tents','Hiking Backpacks','Sleeping Equipment','Trekking Poles','Cooking Equipment','Lighting Equipment','Outdoor Accessories','Safety Equipment')
-,`company_hold_stock` int unsigned
-,`daily_rate` decimal(10,2)
-,`damaged_stock` int unsigned
-,`equipment_name` varchar(150)
-,`equipment_status` varchar(11)
-,`id` bigint unsigned
+`id` bigint unsigned
 ,`item_code` varchar(30)
+,`equipment_name` varchar(150)
+,`category` enum('Camping Tents','Hiking Backpacks','Sleeping Equipment','Trekking Poles','Cooking Equipment','Lighting Equipment','Outdoor Accessories','Safety Equipment')
+,`daily_rate` decimal(10,2)
 ,`total_stock` int unsigned
+,`company_hold_stock` int unsigned
+,`damaged_stock` int unsigned
+,`available_stock` bigint
+,`equipment_status` varchar(11)
 );
 
 -- --------------------------------------------------------
@@ -1377,25 +1389,25 @@ CREATE TABLE `vw_inventory_report` (
 -- (See below for the actual view)
 --
 CREATE TABLE `vw_rental_details` (
-`category` enum('Camping Tents','Hiking Backpacks','Sleeping Equipment','Trekking Poles','Cooking Equipment','Lighting Equipment','Outdoor Accessories','Safety Equipment')
+`rental_id` bigint unsigned
+,`rental_code` varchar(30)
 ,`customer_name` varchar(100)
 ,`customer_phone` varchar(20)
-,`daily_rate` decimal(10,2)
-,`damaged_qty` int unsigned
-,`equipment_name` varchar(150)
-,`inspection_notes` text
 ,`item_code` varchar(30)
+,`equipment_name` varchar(150)
+,`category` enum('Camping Tents','Hiking Backpacks','Sleeping Equipment','Trekking Poles','Cooking Equipment','Lighting Equipment','Outdoor Accessories','Safety Equipment')
 ,`pickup_date` date
-,`quantity` int unsigned
-,`rental_code` varchar(30)
-,`rental_days` int unsigned
-,`rental_id` bigint unsigned
 ,`return_due_date` date
-,`returned_qty` int unsigned
-,`status` enum('confirmed','picked_up','returned','cancelled')
+,`rental_days` int unsigned
+,`quantity` int unsigned
+,`daily_rate` decimal(10,2)
 ,`subtotal` decimal(12,2)
-,`total_amount` decimal(12,2)
+,`returned_qty` int unsigned
+,`damaged_qty` int unsigned
 ,`usable_returned_qty` bigint unsigned
+,`inspection_notes` text
+,`total_amount` decimal(12,2)
+,`status` enum('confirmed','picked_up','returned','cancelled')
 );
 
 -- --------------------------------------------------------
@@ -1405,23 +1417,23 @@ CREATE TABLE `vw_rental_details` (
 -- (See below for the actual view)
 --
 CREATE TABLE `vw_rental_report` (
-`actual_pickup_date` datetime
+`id` bigint unsigned
+,`rental_code` varchar(30)
+,`customer_name` varchar(100)
+,`customer_email` varchar(191)
+,`customer_phone` varchar(20)
+,`pickup_date` date
+,`return_due_date` date
+,`rental_days` int unsigned
+,`total_amount` decimal(12,2)
+,`status` enum('confirmed','picked_up','returned','cancelled')
+,`actual_pickup_date` datetime
 ,`actual_return_date` datetime
 ,`cancelled_at` datetime
 ,`collected_by_name` varchar(100)
-,`created_at` timestamp
-,`customer_email` varchar(191)
-,`customer_name` varchar(100)
-,`customer_phone` varchar(20)
-,`id` bigint unsigned
-,`is_overdue` varchar(3)
-,`pickup_date` date
-,`rental_code` varchar(30)
-,`rental_days` int unsigned
-,`return_due_date` date
 ,`returned_by_name` varchar(100)
-,`status` enum('confirmed','picked_up','returned','cancelled')
-,`total_amount` decimal(12,2)
+,`is_overdue` varchar(3)
+,`created_at` timestamp
 );
 
 -- --------------------------------------------------------
@@ -1431,15 +1443,15 @@ CREATE TABLE `vw_rental_report` (
 -- (See below for the actual view)
 --
 CREATE TABLE `vw_stock_adjustment_report` (
-`adjustment_type` enum('stock_in','stock_out','company_hold','company_release','damaged','repaired')
-,`admin_name` varchar(100)
-,`category` enum('Camping Tents','Hiking Backpacks','Sleeping Equipment','Trekking Poles','Cooking Equipment','Lighting Equipment','Outdoor Accessories','Safety Equipment')
-,`created_at` timestamp
-,`equipment_name` varchar(150)
-,`id` bigint unsigned
+`id` bigint unsigned
 ,`item_code` varchar(30)
+,`equipment_name` varchar(150)
+,`category` enum('Camping Tents','Hiking Backpacks','Sleeping Equipment','Trekking Poles','Cooking Equipment','Lighting Equipment','Outdoor Accessories','Safety Equipment')
+,`admin_name` varchar(100)
+,`adjustment_type` enum('stock_in','stock_out','company_hold','company_release','damaged','repaired')
 ,`quantity` int unsigned
 ,`reason` text
+,`created_at` timestamp
 );
 
 --
@@ -1525,7 +1537,7 @@ ALTER TABLE `stock_adjustments`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 -- --------------------------------------------------------
 

@@ -5,14 +5,14 @@ class Gear extends Site
 {
     public const TYPES=['stock_in','stock_out','company_hold','company_release','damaged','repaired'];
     public function listing(){
-        $q=db_connect()->table('vw_inventory_report');
+        $q=\App\Libraries\Reports::query('inventory_report');
         foreach (['category'=>'category','status'=>'equipment_status'] as $key=>$column) if ($value=$this->request->getGet($key)) $q->where($column,$value);
         if ($search=$this->request->getGet('q')) $q->groupStart()->like('equipment_name',$search)->orLike('item_code',$search)->groupEnd();
         return $this->page('Equipment','equipment',['rows'=>$q->orderBy('equipment_name')->get()->getResultArray()]);
     }
     public function form($id=null){
         $item=$id?$this->record('equipment_items',$id):[];
-        $history=$id?db_connect()->table('vw_stock_adjustment_report')->where('item_code',$item['item_code'])->orderBy('id','DESC')->get()->getResultArray():[];
+        $history=$id?\App\Libraries\Reports::query('stock_adjustment_report')->where('item_code',$item['item_code'])->orderBy('id','DESC')->get()->getResultArray():[];
         return $this->page($id?$item['name']:'Add equipment','gear',compact('item','history'));
     }
     public function save($id=null){
@@ -24,6 +24,7 @@ class Gear extends Site
         if ($upload) $rules['photo']='uploaded[photo]|is_image[photo]|mime_in[photo,image/jpeg,image/png,image/webp]|max_size[photo,4096]|max_dims[photo,6000,6000]';
         if (!$this->validateData($this->request->getPost(),$rules)) return $this->invalid($url);
         $row=$this->request->getPost(['name','description','category','daily_rate']);
+        if (mb_strlen(trim($this->request->getPost('name')))<2) return $this->done($url,'Enter a name of at least two characters.');
         $row['is_active']=$this->request->getPost('active')==='1'?1:0;
         $old=$id?$this->record('equipment_items',$id):[];
         if (!$id){$row['item_code']='PGR-'.strtoupper(bin2hex(random_bytes(5)));$row['total_stock']=$this->request->getPost('total_stock');}
@@ -60,6 +61,6 @@ class Gear extends Site
     public function adjust($id){
         $url='/management/equipment/'.$id;
         if (!$this->validateData($this->request->getPost(),['type'=>'required|in_list['.implode(',',self::TYPES).']','quantity'=>'required|is_natural_no_zero|less_than[1000000000]','reason'=>'required|max_length[1000]'])) return $this->invalid($url);
-        return $this->procedure('sp_adjust_stock',[$id,session('uid'),$this->request->getPost('type'),$this->request->getPost('quantity'),$this->request->getPost('reason')],$url,'Stock adjusted.');
+        return $this->changeRental('adjust',[$id,session('uid'),$this->request->getPost('type'),$this->request->getPost('quantity'),$this->request->getPost('reason')],$url,'Stock adjusted.');
     }
 }

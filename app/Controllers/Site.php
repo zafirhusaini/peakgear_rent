@@ -23,31 +23,16 @@ abstract class Site extends BaseController
     {
         return $this->done($url,implode(' ', $this->validator->getErrors()));
     }
-    protected function procedure($name, array $args, $url, $message)
+    protected function changeRental($action,array $args,$url,$message)
     {
-        $db = db_connect();
-        $db->initialize();
-        $connection = $db->connID;
-        $stmt = $connection->prepare('CALL '.$name.'('.implode(',', array_fill(0,count($args),'?')).')');
         try {
-            $stmt->execute($args);
-            $row = null;
-            do {
-                $result = $stmt->get_result();
-                if ($result) {
-                    $row ??= $result->fetch_assoc();
-                    $result->free();
-                }
-            } while ($stmt->more_results() && $stmt->next_result());
-            if ($name === 'sp_create_rental') {
-                session()->remove('cart');
-                $url = '/bookings/'.$row['id'];
-            }
-        } catch (\mysqli_sql_exception $error) {
-            $message = $error->getSqlState() === '45000' ? $error->getMessage() : 'The change could not be saved. Review the details and try again.';
-            if ($error->getSqlState() !== '45000') log_message('error','Database operation {name} failed: {code}', ['name'=>$name,'code'=>$error->getCode()]);
-        } finally {
-            $stmt->close();
+            $result=(new \App\Libraries\RentalService())->run($action,$args);
+            if ($action==='book') {session()->remove('cart');$url='/bookings/'.$result;}
+        } catch (\DomainException $error) {
+            $message=$error->getMessage();
+        } catch (\Throwable $error) {
+            log_message('error','Rental operation failed: {message}',['message'=>$error->getMessage()]);
+            $message='Could not save this change. Please retry.';
         }
         return $this->done($url,$message);
     }

@@ -14,6 +14,7 @@ class Account extends Site
         foreach (['phone','emergency'] as $field) $rules[$field]='required|regex_match[/^[+0-9 ()-]{7,20}$/]';
         if (!$this->validateData($this->request->getPost(),$rules)) return $this->invalid('/register');
         $p=$this->request->getPost();
+        if (mb_strlen(trim($this->request->getPost('fullname')))<2) return $this->done('/register','Enter a name of at least two characters.');
         $email=strtolower(trim($p['email']));
         if (str_ends_with($email,'@adminpeakgear.com')) return $this->done('/register','This domain is reserved for management.');
         $users=model(\App\Models\UserModel::class);
