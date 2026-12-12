@@ -1,0 +1,14 @@
+Options -Indexes
+RewriteEngine On
+RewriteBase /peakgear/
+
+# Direct requests may only reach public assets and application routes.
+RewriteRule ^public(?:/|$) - [F,NC,END]
+RewriteRule (^|/)\. - [F,END]
+RewriteRule ^(?:app|vendor|writable|database|backups?|config|references|tests|docs|licenses|tools)(?:/|$) - [F,NC,END]
+RewriteRule ^(?:composer\.(?:json|lock)|spark|README\.md|.*\.sql)$ - [F,NC,END]
+RewriteRule ^assets/(.+)$ public/assets/$1 [END]
+RewriteRule ^uploads/equipment/([a-f0-9]{32}\.(?:jpg|png|webp))$ public/uploads/equipment/$1 [END,NC]
+RewriteRule ^uploads/ - [F,END,NC]
+RewriteRule ^$ public/index.php [END]
+RewriteRule ^(.+)$ public/index.php/$1 [END,QSA]

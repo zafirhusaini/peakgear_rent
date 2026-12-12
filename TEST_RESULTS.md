@@ -1,0 +1,9 @@
+# simplified-ci4 verification
+
+Environment: disposable MySQL 8.0.32, PHP 8.3.37, Apache 2.4 and Chromium on Linux. Imported database/peakgear_rent.sql into fresh isolated schemas. Verified five tables and seven foreign keys. Both Catalogue seeder runs succeeded and the existing item codes were retained.
+
+- php tests/database.php passed stored three-day duration and exact RM 23.97 amount at RM 7.99/day, same-day billing, historical rates, peak overlap, full rollback, cancellation, overdue stock, duplicate collection/return, damage and repair. Set PG_TEST_DATABASE to a fresh empty schema named peakgear_test_* with the deployment DDL before running.
+- Python HTTP tests workflow.py, equipment.py, access.py and concurrency.py passed on the actual Apache /peakgear/ route. Tests exercised customer and staff authentication, ownership, invalid input and uploads, CRUD, cart, multi-item rental, collection, inspection, six adjustments, CSRF, protected paths, cancellation, rental slip and three PDF reports. Concurrent booking and booking-versus-stock-out races each allowed exactly one winner. For reproducibility use a separate disposable server, PEAKGEAR_TEST_DISPOSABLE=yes, PEAKGEAR_TEST_URL, PEAKGEAR_TEST_ADMIN_EMAIL and PEAKGEAR_TEST_ADMIN_PASSWORD. Seed the catalogue and create a test admin first.
+- Chromium rendered eight routes at 375, 768 and 1366 px and verified Chart.js. Development-only Customer Demo and Admin Demo populated the form and stayed on login until submission.
+- Native Windows Laragon, branded Google Chrome and the live InfinityFree account were unavailable. Hosting verification requires the target account’s PHP extensions, MySQL/MariaDB version, collation, FTP, sessions, rewrites and concurrent transactions.
+- Extracted the hosted archive and served htdocs as the Apache document root. Workflow and PDF tests passed. Private .env and vendor URLs returned 403 and the equipment image returned 200.

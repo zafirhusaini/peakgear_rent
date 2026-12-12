@@ -1,0 +1,110 @@
+[
+  {
+    "name": "Alpine Ridge 2-Person Tent",
+    "category": "Camping Tents",
+    "daily_rate": 45,
+    "description": "A lightweight, weather-ready shelter for two.",
+    "item_code": "PGR-001",
+    "image": "assets/images/equipment-01.jpg",
+    "total_stock": 10
+  },
+  {
+    "name": "Summit 4-Person Tent",
+    "category": "Camping Tents",
+    "daily_rate": 70,
+    "description": "A roomy basecamp shelter for group adventures.",
+    "item_code": "PGR-002",
+    "image": "assets/images/equipment-02.jpg",
+    "total_stock": 10
+  },
+  {
+    "name": "Trail 45L Backpack",
+    "category": "Hiking Backpacks",
+    "daily_rate": 25,
+    "description": "A comfortable, adjustable pack for weekend hikes.",
+    "item_code": "PGR-003",
+    "image": "assets/images/equipment-03.jpg",
+    "total_stock": 10
+  },
+  {
+    "name": "Expedition 65L Backpack",
+    "category": "Hiking Backpacks",
+    "daily_rate": 35,
+    "description": "Supportive storage for longer journeys.",
+    "item_code": "PGR-004",
+    "image": "assets/images/equipment-04.jpg",
+    "total_stock": 10
+  },
+  {
+    "name": "Down Sleeping Bag",
+    "category": "Sleeping Equipment",
+    "daily_rate": 22,
+    "description": "A warm, packable sleeping bag for cool nights.",
+    "item_code": "PGR-005",
+    "image": "assets/images/equipment-05.jpg",
+    "total_stock": 10
+  },
+  {
+    "name": "Insulated Sleeping Mat",
+    "category": "Sleeping Equipment",
+    "daily_rate": 12,
+    "description": "Comfort and insulation between you and the ground.",
+    "item_code": "PGR-006",
+    "image": "assets/images/equipment-06.jpg",
+    "total_stock": 10
+  },
+  {
+    "name": "Carbon Trekking Poles",
+    "category": "Trekking Poles",
+    "daily_rate": 15,
+    "description": "Adjustable support for steep trails.",
+    "item_code": "PGR-007",
+    "image": "assets/images/equipment-07.jpg",
+    "total_stock": 10
+  },
+  {
+    "name": "Trail Cooking Set",
+    "category": "Cooking Equipment",
+    "daily_rate": 18,
+    "description": "Compact cookware for meals outdoors.",
+    "item_code": "PGR-008",
+    "image": "assets/images/equipment-08.jpg",
+    "total_stock": 10
+  },
+  {
+    "name": "LED Headlamp",
+    "category": "Lighting Equipment",
+    "daily_rate": 10,
+    "description": "Hands-free light for early starts and camp.",
+    "item_code": "PGR-009",
+    "image": "assets/images/equipment-09.jpg",
+    "total_stock": 10
+  },
+  {
+    "name": "Waterproof Dry Bag",
+    "category": "Outdoor Accessories",
+    "daily_rate": 8,
+    "description": "Keep your essentials dry on wet trails.",
+    "item_code": "PGR-010",
+    "image": "assets/images/equipment-10.jpg",
+    "total_stock": 10
+  },
+  {
+    "name": "First Aid Kit",
+    "category": "Safety Equipment",
+    "daily_rate": 12,
+    "description": "A portable kit for minor trail emergencies.",
+    "item_code": "PGR-011",
+    "image": "assets/images/equipment-11.jpg",
+    "total_stock": 10
+  },
+  {
+    "name": "Camp Lantern",
+    "category": "Lighting Equipment",
+    "daily_rate": 12,
+    "description": "Soft, portable light for your campsite.",
+    "item_code": "PGR-012",
+    "image": "assets/images/equipment-12.jpg",
+    "total_stock": 10
+  }
+]

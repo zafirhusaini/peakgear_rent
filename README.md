@@ -1,50 +1,36 @@
 # PeakGear Rent
 
-A static, responsive prototype for a hiking equipment rental application. This phase includes a public home page, searchable catalogue, customer registration, unified demo login and a management dashboard.
+This CodeIgniter 4 application manages hiking equipment rentals from catalogue selection to inspection. Customers book equipment and download slips. Staff manage equipment, rentals, charts and PDF reports. Both deployment ZIPs contain the installed Composer packages, photographs, fonts, Bootstrap 5, Bootstrap Icons and Chart.js.
 
-## Run locally
+## Laragon installation
 
-From this directory run `python3 -m http.server 3000`, then open `http://localhost:3000/`. A static server is needed for JavaScript modules. An internet connection is needed for the pinned Bootstrap CDN, fonts and remote equipment photography; a local image fallback is included.
+1. Back up your previous application, database, .env and uploaded photos privately. Retain the previous application and database together for rollback. Extract the complete Laragon ZIP under D:\app\laragon\www so spark and vendor are in D:\app\laragon\www\peakgear. Use a clean application folder to avoid obsolete files.
+2. Use PHP 8.3+ with mysqli/mysqlnd, intl, mbstring, session, fileinfo, gd, dom and iconv. Start Apache and MySQL. Enable mod_rewrite and AllowOverride All for the Laragon www directory.
+3. In phpMyAdmin select **peakgear_rent** (create it if needed). Import **database/peakgear_rent.sql only if empty**. For an existing schema confirm the five tables and ordinary INT rental_days against references/peakgear_rent.sql. The deployment copy makes InnoDB and utf8mb4_unicode_ci explicit on all five tables. No old records are imported.
+4. Copy .env.example to .env and set the local database password if required. Defaults are localhost:3306, peakgear_rent, root. The site URL is http://localhost/peakgear/. PHP uses Asia/Kuala_Lumpur and each web database connection uses +08:00 so CURDATE(), rental dates and TIMESTAMP values agree.
+5. From Laragon Terminal in the application folder run **php spark db:seed Catalogue** and **php spark peakgear:admin** for a new installation. The seeder skips existing equipment codes. The CLI prompts for a management email ending in @adminpeakgear.com and prints a generated password. Register a customer on the website.
+6. Open the catalogue, sign in, book an item and download the slip. If a framework file is missing, check vendor/codeigniter4/framework/system/Boot.php under the active project. If routes fail, check the Apache rewrite settings and base URL.
 
-## Demo accounts
+## Optional local demonstration
 
-- Hiker: `hiker@gmail.com` / `Hiker123!`
-- Management: `admin@adminpeakgear.com` / `Admin123!`
+Create a dedicated customer through registration and a dedicated management account with the CLI. In your private local .env set CI_ENVIRONMENT to development, demo.enabled to true and fill demo.customer.email, demo.customer.password, demo.admin.email and demo.admin.password with those accounts. The two buttons populate the form. Select Sign in to authenticate normally. Never use real credentials for the demonstration. Production hides the buttons.
 
-The account role is checked after credentials. Registration is limited to hikers and the management domain is reserved. The prototype stores demo credentials and account records in localStorage; access checks are client-side and can be bypassed. Use fictional details and unique demo passwords only. Data is not shared across browsers or devices. Real authentication and authorization require a secure server.
+## Final folder structure
 
-## GitHub Pages
+| Path | Purpose |
+|---|---|
+| app/Controllers | Account, Shop, Bookings, Gear and Office handle their own workflows. Site shares response and PDF helpers. |
+| app/Models, app/Libraries | UserModel accesses accounts. RentalService handles transactions, availability and pricing. Reports queries the five tables. |
+| app/Views | Public pages at the top level, customer and management pages in their respective folders, reusable layout, cards, table and PDF in includes. |
+| app/Config, app/Filters | Framework configuration, routes and role checks |
+| app/Commands, app/Database/Seeds | CLI admin creation and catalogue setup |
+| public | Front controller, assets and equipment uploads |
+| database, references | Portable deployment schema and four authoritative course references |
+| writable, vendor | Sessions, logs, cache and installed runtime packages |
+| docs, tests, tools | Illustrated manual, ERD, verification scripts and ZIP builders |
 
-Commit the contents of this directory (including `index.html`) to the repository root. In GitHub Settings → Pages, select deployment from the desired branch and its root folder. Links use relative paths and work within a repository subdirectory.
+## InfinityFree deployment
 
-## Status
+Extract the hosting ZIP locally. Create the provider database, select it in phpMyAdmin and import offline/database/peakgear_rent.sql once if empty. Upload the contents of htdocs using FTP, including hidden .htaccess files. Copy htdocs/private/.env.hosting.example to htdocs/private/.env and fill in the actual HTTPS URL and provider-assigned database hostname, database, user and password. Set production mode. Allow PHP to write private/writable and uploads/equipment. Keep offline files off the server. See HOSTING.md for account initialisation and verification.
 
-The catalogue uses illustrative outdoor images and fixed sample data. Cart, checkout, booking, inventory management, management CRUD, reports, PDF exports, profile editing and password recovery are not implemented. The existing `assets/js/inventory.js` calculation module is preserved but not yet wired into the UI. No real payment or personal information should be collected. Phase 2 requires server-side authentication, validation and database transactions.
-
-## Management portal progress
-
-The dedicated management dashboard, responsive sidebar, read-only account page and equipment create, view, update and delete screens are implemented. Equipment records are initialized once in `peakgear_v1_equipment` and shared with the public catalogue. Editing stock, held and damaged quantities here is a basic prototype; it does not yet create adjustment logs or check rental reservations. Do not use it for actual inventory. Existing user records are preserved. Rental metrics are deliberately unavailable because a shared rental database does not exist yet. Equipment deletion does not check rental references and must be updated before bookings are introduced.
-
-Categories CRUD, stock adjustment history, booking/collection/returns, customers, reports, PDF export, activity logs and the required rental charts are not implemented. The dashboard's equipment chart and stock indicators are based on local demonstration records. Bootstrap, icons and Chart.js for management are included locally.
-
-Category management is available from the management sidebar. Category records are initialized from existing catalogue categories without overwriting equipment records. Renaming a category updates associated equipment, and a category in use cannot be deleted. This remains the existing browser-only data structure; the requested six-table migration and complete rental lifecycle have not been implemented. See MODULE_CHECKLIST.md for current status.
-
-## Work in progress: rentals
-
-A local browser-only booking flow, booking list, rental slip download, management collection and basic return inspection have been added. They are not a complete implementation of the simplified specification: the six-collection migration, stock adjustments, reports, full return inspection, dashboard integration and extensive validation remain outstanding. Do not use these workflows for actual transactions. Browser storage is not transactional across tabs or devices, and the checks are not a substitute for server-side authorization or database locking.
-
-The management interface also includes basic stock adjustments with a local history and searchable PDF report exports. Availability-reducing stock adjustments check active reservations for date overlap. See MODULE_CHECKLIST.md for test coverage and incomplete work.
-
-## Storage migration
-
-On first use, existing `peakgear_v1_*` collections are copied into a versioned `peakgear_v2_database` snapshot containing six collections: users, equipment_categories, equipment_items, rentals, rental_items and stock_adjustments. Equipment category names are mapped to category IDs; existing record IDs and references are retained. Legacy keys are left untouched as a recovery copy. Invalid JSON, duplicate IDs or broken references stop migration rather than replacing existing data. Data remains local to one browser; localStorage does not provide multi-tab transactions or server-grade security. Existing interfaces use compatibility projections for equipment field names. This migration does not complete the remaining rental-system requirements.
-
-The five-collection revision is in progress. The v3 browser snapshot stores category names directly on equipment records and retains the v2 snapshot for recovery. Existing custom categories are preserved, but editing such equipment requires selecting a supported predefined category. Image upload and the remaining UI and workflow requirements are not yet complete. See MODULE_CHECKLIST.md.
-
-Management equipment forms now support local image uploads (JPEG, PNG or WebP up to 5 MB), compressed before storage. Browser storage limits apply; uploads remain local to the current browser and are not shared with other users. The complete revision is still in progress; see MODULE_CHECKLIST.md.
-
-Stock reductions, company holds and damage adjustments now check overlapping confirmed and picked-up reservations, rather than blocking every adjustment while a reservation exists. The prototype still lacks server-side transactions and does not provide safe multi-user concurrency.
-
-Customers access their bookings through My Bookings in the site navigation. Public pages now use locally bundled Bootstrap, while fonts and existing catalogue photographs may still load from remote services. Use fictional data: browser-only authentication and storage are not suitable for production or real personal information. The end-to-end smoke test and outstanding limitations are recorded in MODULE_CHECKLIST.md.
-
-The customer-facing rental cart is stored temporarily in localStorage and does not reserve equipment until booking confirmation. It is specific to the browser. Existing equipment imagery is externally hosted and has not been fully verified against each item; the application remains a browser-only demonstration and is unsuitable for actual personal data or rental operations.
+Local and hosted records are independent. Team contributions, lecturer approval, contacts and presentation evidence are supplied by the student group. See docs/User-Manual.pdf, docs/DATABASE.md, TEST_RESULTS.md and IMAGE_CREDITS.md.
